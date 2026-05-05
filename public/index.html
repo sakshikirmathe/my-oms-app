@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OMS — Order Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="wordmark">
+        <span class="wordmark-icon">⬡</span>
+        <div class="wordmark-text">
+          <span class="wordmark-title">Order Management</span>
+          <span class="wordmark-sub">Inventory System</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span id="stockBadge">— products</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <div class="stats-row animate-in" style="--delay:0s">
+      <div class="stat-card">
+        <span class="stat-label">Total Products</span>
+        <span class="stat-value" id="statProducts">—</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Total Orders</span>
+        <span class="stat-value" id="statOrders">—</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Low Stock</span>
+        <span class="stat-value warning" id="statLowStock">—</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Items Queued</span>
+        <span class="stat-value accent" id="statQueued">0</span>
+      </div>
+    </div>
+
+    <div class="grid-layout">
+
+      <!-- LEFT COLUMN -->
+      <div class="column">
+
+        <!-- Add Product -->
+        <section class="card animate-in" style="--delay:0.06s">
+          <div class="card-header">
+            <span class="section-num">01</span>
+            <h2>Add Product</h2>
+          </div>
+          <div class="form-group">
+            <label for="name">Product Name</label>
+            <input id="name" type="text" placeholder="e.g. Wireless Mouse" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="price">Price (₹)</label>
+              <input id="price" type="number" placeholder="0.00" min="0" step="0.01" />
+            </div>
+            <div class="form-group">
+              <label for="stock">Units in Stock</label>
+              <input id="stock" type="number" placeholder="0" min="0" />
+            </div>
+          </div>
+          <button class="btn btn-primary full-width" onclick="addProduct()">+ Add Product</button>
+        </section>
+
+        <!-- Create Order -->
+        <section class="card animate-in" style="--delay:0.12s">
+          <div class="card-header">
+            <span class="section-num">02</span>
+            <h2>Create Order</h2>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="productId">Product ID</label>
+              <input id="productId" type="number" placeholder="e.g. 3" min="1" />
+            </div>
+            <div class="form-group">
+              <label for="quantity">Quantity</label>
+              <input id="quantity" type="number" placeholder="1" min="1" />
+            </div>
+          </div>
+
+          <button class="btn btn-secondary full-width" onclick="addItem()" style="margin-bottom:14px">
+            + Queue Item
+          </button>
+
+          <!-- Queue preview -->
+          <div class="order-preview">
+            <div class="preview-header">
+              <span class="preview-label">Queued Items</span>
+              <span class="preview-count" id="queueCount">0 items</span>
+            </div>
+            <ul id="orderItemsList">
+              <li class="queue-empty">No items queued yet.</li>
+            </ul>
+          </div>
+
+          <div class="inline-error hidden" id="orderError">
+            <span class="error-icon">⚠</span>
+            <span id="orderErrorMsg">Queue at least one item before placing an order.</span>
+          </div>
+
+          <button class="btn btn-primary full-width" onclick="createOrder()">Place Order →</button>
+        </section>
+
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="column">
+
+        <section class="card animate-in" style="--delay:0.08s">
+          <div class="card-header">
+            <span class="section-num">03</span>
+            <h2>Inventory</h2>
+            <button class="btn btn-ghost btn-sm" onclick="loadProducts()">↻ Refresh</button>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Product Name</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="productTableBody">
+                <tr class="empty-row"><td colspan="5">No products yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card animate-in" style="--delay:0.14s">
+          <div class="card-header">
+            <span class="section-num">04</span>
+            <h2>Orders</h2>
+            <button class="btn btn-ghost btn-sm" onclick="loadOrders()">↻ Refresh</button>
+          </div>
+          <div id="orderList">
+            <p class="empty-msg">No orders placed yet.</p>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
